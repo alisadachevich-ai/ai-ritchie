@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Ritchie</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Onest:wght@400;500;600&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: deadpan fashion-editorial, a studio with its own cast
+   IDEA a magazine photoshoot of the studio's troupe on a cobalt paper backdrop
+   PICTURE the cast photo standing in the hero, then each actor's own portrait card
+   COLOUR cobalt studio blue, warm paper white, tomato red for the one action
+   TYPE Inter Tight 800 tight display, Cormorant Garamond italic for asides, Onest for text
+   LAYOUT laptop: giant title across the top, cast photo below it centered; phone: title, photo, buttons */
+:root{color-scheme:light;--blue:#174a76;--blue2:#0b345a;--deep:#062744;--paper:#f3efe7;--ink:#10161d;--soft:#56606b;--red:#e5482f;--line:#d9d2c5}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 Onest,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;text-wrap:balance}
+h2{font:800 clamp(40px,6.4vw,88px)/.95 "Inter Tight",sans-serif;letter-spacing:-.045em}
+h3{font:600 22px/1.2 "Inter Tight",sans-serif;letter-spacing:-.02em}
+p{margin:0}
+a{color:inherit}
+.band{padding:clamp(56px,8vw,120px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.aside{font:italic 500 clamp(22px,2.4vw,30px)/1.2 "Cormorant Garamond",Georgia,serif;color:var(--soft)}
+nav{position:sticky;top:0;z-index:5;background:var(--deep);color:#fff}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;padding:12px max(5vw,16px)}
+.logo{font:800 22px "Inter Tight",sans-serif;letter-spacing:-.04em;text-decoration:none;margin-right:auto}
+nav a:not(.logo){text-decoration:none;font-weight:500;font-size:14px;opacity:.8}
+nav a:hover{opacity:1}
+.lang{display:flex;gap:2px;border:1px solid #ffffff33;border-radius:999px;padding:3px}
+.lang button{min-height:34px;min-width:40px;border:0;border-radius:999px;background:transparent;color:#fff;font:600 13px Onest,sans-serif;cursor:pointer}
+.lang button[aria-pressed=true]{background:#fff;color:var(--deep)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 28px;border-radius:999px;background:var(--red);color:#fff;font-weight:600;text-decoration:none;border:0;font-size:16px;cursor:pointer}
+.btn:hover{filter:brightness(1.08)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.lang button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.btn.ghost{background:transparent;color:inherit;border:1.5px solid currentColor}
+.hero{background:radial-gradient(ellipse 70% 65% at 50% 55%,#1f5585 0%,var(--blue) 45%,var(--blue2) 75%,var(--deep) 100%);color:#fff;padding:clamp(36px,5vw,64px) max(5vw,16px) 0;overflow:hidden}
+.hero h1{font:800 clamp(56px,11vw,176px)/.86 "Inter Tight",sans-serif;letter-spacing:-.055em;text-align:center;max-width:12ch;margin:0 auto}
+.hero .cast{display:block;width:min(100%,780px);margin:clamp(-60px,-4vw,-20px) auto 0;-webkit-mask-image:radial-gradient(ellipse 62% 78% at 50% 52%,#000 62%,transparent 100%);mask-image:radial-gradient(ellipse 62% 78% at 50% 52%,#000 62%,transparent 100%)}
+.hbar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 40px;align-items:end;max-width:1240px;margin:-120px auto 0;position:relative;padding-bottom:clamp(28px,4vw,48px)}
+.hbar p{color:#d6e2ee;font-size:17px;max-width:36em}
+.hbar .aside{color:#fff;margin-bottom:10px}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+.strip{background:var(--deep);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:4px}
+.strip video{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;background:#000}
+.troupe{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;margin-top:40px}
+.actor img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:4px;background:var(--blue)}
+.actor h3{margin-top:14px}
+.actor p{color:var(--soft);font-size:15px;margin-top:4px}
+.films{background:var(--paper)}
+.films .rs,.rs,figcaption,.note{color:var(--soft)}
+.rt{margin-top:48px;font-size:26px}
+.rs{margin-top:6px;max-width:44em}
+.reel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:18px}
+figure{margin:0}
+.reel video{display:block;width:100%;aspect-ratio:16/9;background:#000;object-fit:cover;border-radius:4px}
+.vert{grid-template-columns:repeat(4,minmax(0,1fr))}
+.vert video{aspect-ratio:9/16}
+figcaption{font-size:14px;margin-top:8px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:40px;padding:0;list-style:none}
+.steps li{border-top:2px solid var(--ink);padding-top:16px}
+.steps b{display:block;font:800 64px/1 "Inter Tight",sans-serif;letter-spacing:-.05em;color:var(--blue)}
+.steps h3{margin:12px 0 6px}
+.steps p,.ideas p,.faq p{color:var(--soft)}
+.ideas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:40px}
+.idea img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:4px}
+.idea div{padding-top:16px}
+.idea h3{margin-bottom:6px}
+.note{font-size:15px;margin-top:16px}
+.price{background:var(--blue);color:#fff}
+.price .incl{color:#d6e2ee}
+.pgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px;align-items:start;margin-top:36px}
+.tickets{display:grid;gap:14px}
+.ticket{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;background:var(--paper);color:var(--ink);padding:22px 26px;border-radius:4px}
+.ticket h3{font-size:24px}
+.ticket small{display:block;color:var(--soft);font-size:14px}
+.ticket .sum{font:800 clamp(44px,5vw,60px) "Inter Tight",sans-serif;letter-spacing:-.04em;color:var(--blue);white-space:nowrap}
+.incl{margin:22px 0 0;padding-left:20px}
+.incl li{margin:6px 0}
+.calc{background:var(--deep);padding:26px;border-radius:4px}
+.calc h3{margin-bottom:10px}
+label{display:block;font-weight:500;font-size:15px;margin:14px 0 6px}
+input,select,textarea{width:100%;font:16px Onest,sans-serif;padding:12px 14px;border-radius:4px;border:1.5px solid var(--line);background:#fff;color:var(--ink)}
+.calc input,.calc select{background:#0d3a62;color:#fff;border-color:#2f5f8c}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.total{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-top:1px solid #2f5f8c;margin-top:20px;padding-top:16px}
+.total b{font:800 56px "Inter Tight",sans-serif;letter-spacing:-.04em;color:#fff;white-space:nowrap}
+.order{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px}
+.form{background:#fff;border:1px solid var(--line);padding:26px;border-radius:4px}
+.msg{white-space:pre-wrap;background:var(--paper);border:1px dashed var(--line);padding:14px;font-size:15px;margin-top:16px;min-height:80px;border-radius:4px}
+.acts2{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.faq .wrap{max-width:900px}
+.faq details{border-bottom:1px solid var(--line);padding:18px 0}
+.faq summary{font:600 20px "Inter Tight",sans-serif;letter-spacing:-.02em;cursor:pointer}
+.faq p{margin-top:8px}
+footer{background:var(--deep);color:#b8c7d6;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;align-items:baseline}
+footer b{font:800 24px "Inter Tight",sans-serif;letter-spacing:-.04em;color:#fff}
+@media(max-width:1000px){.troupe{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.ideas,.reel{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.vert{grid-template-columns:repeat(3,minmax(0,1fr))}.pgrid,.order,.hbar{grid-template-columns:minmax(0,1fr)}.hbar{margin-top:-60px}}
+@media(max-width:600px){.strip{grid-template-columns:repeat(2,minmax(0,1fr))}.troupe{grid-template-columns:repeat(2,minmax(0,1fr))}.steps,.ideas,.reel,.row2{grid-template-columns:minmax(0,1fr)}.reel.vert{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}nav a:not(.logo):not(.btn){display:none}.hbar{margin-top:-30px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+<a class="logo" href="#top" data-k="logo">AI Ritchie</a>
+<div class="lang" role="group" aria-label="Language"><button type="button" data-l="ru">RU</button><button type="button" data-l="en">EN</button><button type="button" data-l="lv">LV</button></div>
+<a href="#filmy" data-k="n0">Фильмы</a>
+<a href="#kak" data-k="n1">Как это работает</a>
+<a href="#ceny" data-k="n3">Цены</a>
+<a href="#faq" data-k="n4">Вопросы</a>
+<a class="btn" href="#zakaz" style="min-height:40px;padding:0 18px" data-k="cta">Заказать</a>
+</div></nav>
+
+<header class="hero" id="top">
+<h1 data-k="h1">Ваш человек в главной роли</h1>
+<img class="cast" src="img/cast.jpg" alt="Труппа студии AI Ritchie: Miss Ruhl, Барти и коты Йося, Боб и Витоша на синем фоне" width="1200" height="1600">
+<div class="hbar">
+<div><p class="aside" data-k="tag">Студия персонального AI-кино, Рига</p>
+<p data-k="lead">Короткое кино по вашему сценарию, снятое с помощью AI. По фотографиям близких, с их лицами, голосом рассказчика и сюжетом про них. Подарок на день рождения, юбилей или свадьбу, который смотрят всей семьёй и пересматривают.</p></div>
+<div class="acts"><a class="btn" href="#zakaz" data-k="b1">Обсудить фильм</a><a class="btn ghost" href="#filmy" data-k="b2">Смотреть фильмы</a></div>
+</div>
+</header>
+
+<div class="strip" aria-hidden="true">
+<video autoplay muted loop playsinline preload="auto" poster="../v/loop/l1.jpg" src="../v/loop/l1.mp4"></video>
+<video autoplay muted loop playsinline preload="auto" poster="../v/loop/l2.jpg" src="../v/loop/l2.mp4"></video>
+<video autoplay muted loop playsinline preload="auto" poster="../v/loop/l3.jpg" src="../v/loop/l3.mp4"></video>
+<video autoplay muted loop playsinline preload="auto" poster="../v/loop/l4.jpg" src="../v/loop/l4.mp4"></video>
+</div>
+
+<section class="band" id="truppa"><div class="wrap">
+<h2 data-k="ht">Наша труппа</h2>
+<p class="aside" style="margin-top:12px" data-k="htd">Они уже снимаются. Следующая роль — ваша.</p>
+<div class="troupe">
+<div class="actor"><img src="img/ruhl.jpg" alt="Miss Ruhl" loading="lazy"><h3>Miss Ruhl</h3><p data-k="a1">Главная героиня. Всё должно быть ровно.</p></div>
+<div class="actor"><img src="img/barty.jpg" alt="Барти" loading="lazy"><h3 data-k="nb">Барти</h3><p data-k="a2">Джентльмен наяву, дирижёр во сне.</p></div>
+<div class="actor"><img src="img/yosya.jpg" alt="Йося" loading="lazy"><h3 data-k="ny">Йося</h3><p data-k="a3">Злодей. Съел торт сам.</p></div>
+<div class="actor"><img src="img/bob.jpg" alt="Боб" loading="lazy"><h3 data-k="nbo">Боб</h3><p data-k="a4">Пилот. Летает на коробке.</p></div>
+<div class="actor"><img src="img/vito.jpg" alt="Витоша" loading="lazy"><h3 data-k="nv">Витоша</h3><p data-k="a5">Водитель. Без завтрака и без вопросов.</p></div>
+</div>
+</div></section>
+
+<section class="band films" id="filmy"><div class="wrap">
+<h2 data-k="hf">Фильмы</h2>
+<p class="rs" style="margin-top:10px" data-k="fnote">Нажмите на кадр, чтобы посмотреть. Со звуком лучше.</p>
+<h3 class="rt" data-k="ra">Arthur and the Mystery of 36</h3>
+<p class="rs" data-k="rad">Трейлер на 36-летие: вся семья в ролях профессоров Хогвартса, мама, папа, бабушка и даже собака.</p>
+<div class="reel">
+<figure><video controls playsinline preload="none" poster="../v/arthur1.jpg" src="../v/arthur1.mp4"></video><figcaption data-k="c1">Начало: письмо и мантия в шкафу</figcaption></figure>
+<figure><video controls playsinline preload="none" poster="../v/arthur2.jpg" src="../v/arthur2.mp4"></video><figcaption data-k="c2">Шармбатон приехал</figcaption></figure>
+<figure><video controls playsinline preload="none" poster="../v/arthur3.jpg" src="../v/arthur3.mp4"></video><figcaption data-k="c3">Шляпа, торт и финальный титр</figcaption></figure>
+</div>
+<h3 class="rt" data-k="rb">Боб и Витоша</h3>
+<p class="rs" data-k="rbd">Мои коты в главной роли: срочный вызов, самолёт из коробки, погоня по Старой Риге и злодей Йося, который хотел съесть торт один.</p>
+<div class="reel vert">
+<figure><video controls playsinline preload="none" poster="../v/cats.jpg" src="../v/cats.mp4"></video><figcaption data-k="c6">2 кота, 1 срочный вызов</figcaption></figure>
+</div>
+<h3 class="rt" data-k="rr">Miss Ruhl</h3>
+<p class="rs" data-k="rrd">Мой AI-персонаж. Один и тот же человек в каждом кадре, в любой сцене.</p>
+<div class="reel vert">
+<figure><video controls playsinline preload="none" poster="../v/barty_dream.jpg" src="../v/barty_dream.mp4"></video><figcaption data-k="c4">Барти заснул и во сне дирижирует оркестром</figcaption></figure>
+<figure><video controls playsinline preload="none" poster="../v/ruhl_cafe.jpg" src="../v/ruhl_cafe.mp4"></video><figcaption data-k="c5">В кафе</figcaption></figure>
+<figure><video controls playsinline preload="none" poster="../v/ruhl_hotel1.jpg" src="../v/ruhl_hotel1.mp4"></video><figcaption data-k="c7">Уборка в отеле, часть 1</figcaption></figure>
+<figure><video controls playsinline preload="none" poster="../v/ruhl_hotel2.jpg" src="../v/ruhl_hotel2.mp4"></video><figcaption data-k="c8">Уборка в отеле, часть 2</figcaption></figure>
+</div>
+<div class="acts2" style="margin-top:18px"><a class="btn ghost" href="https://www.tiktok.com/@missruhl">TikTok @missruhl</a><a class="btn ghost" href="https://www.instagram.com/missruhl/">Instagram @missruhl</a></div>
+</div></section>
+<section class="band" id="kak"><div class="wrap">
+<h2 data-k="hh">Как рождается ваш фильм</h2>
+<ol class="steps">
+<li><b>1</b><h3 data-k="t1">Рассказываете</h3><p data-k="p1">Кто герой, какой повод, что он любит, какие у вас семейные шутки. Можно голосовым сообщением.</p></li>
+<li><b>2</b><h3 data-k="t2">Присылаете фото</h3><p data-k="p2">Несколько хороших фотографий каждого героя: лицо анфас, в профиль, в полный рост. И питомцев тоже.</p></li>
+<li><b>3</b><h3 data-k="t3">Я пишу сценарий</h3><p data-k="p3">Сюжет по сценам, с поворотом и финалом. Вы утверждаете его до начала съёмок, чтобы не было сюрпризов.</p></li>
+<li><b>4</b><h3 data-k="t4">Снимаю и монтирую</h3><p data-k="p4">Генерирую сцены, собираю с музыкой, голосом и титрами. Одна правка уже входит в цену.</p></li>
+</ol>
+</div></section>
+<section class="band" id="idei"><div class="wrap">
+<h2 data-k="hi">О чём может быть фильм</h2>
+<div class="ideas">
+<article class="idea"><img src="../v/arthur3.jpg" alt="" loading="lazy"><div><h3 data-k="i1">День рождения</h3><p data-k="j1">Трейлер «фильма года», где именинник спасает мир, получает письмо из волшебной школы или раскрывает тайну своего возраста.</p></div></article>
+<article class="idea"><img src="../v/barty_dream.jpg" alt="" loading="lazy"><div><h3 data-k="i2">Старое кино</h3><p data-k="j2">Чёрно-белая драма в духе классического Голливуда или итальянского кино пятидесятых. Крупные планы, бархат и дерево.</p></div></article>
+<article class="idea"><img src="img/vito.jpg" alt="" loading="lazy"><div><h3 data-k="i3">Питомец в главной роли</h3><p data-k="j3">Кот-детектив, собака-хранитель замка, семейная комедия, где хвостатые устраивают праздник. До двух питомцев уже в цене.</p></div></article>
+</div>
+<p class="note" data-k="inote">Также свадьбы, годовщины, юбилеи родителей, прощание с коллегой. Любой повод, где есть история.</p>
+</div></section>
+<section class="band price" id="ceny"><div class="wrap">
+<h2 data-k="hp">Цены</h2>
+<div class="pgrid">
+<div>
+<div class="tickets">
+<div class="ticket"><div><h3 data-k="k1">Короткий фильм</h3><small data-k="k1s">1–1,5 минуты</small></div><div class="sum">€100</div></div>
+<div class="ticket"><div><h3 data-k="k2">Полный фильм</h3><small data-k="k2s">до 2 минут</small></div><div class="sum">€150</div></div>
+</div>
+<ul class="incl">
+<li data-k="l1">До 4 героев и 1–2 питомца</li>
+<li data-k="l2">Сценарий, который вы утверждаете заранее</li>
+<li data-k="l3">Музыка, голос рассказчика, титры</li>
+<li data-k="l4">Одна правка после просмотра</li>
+<li data-k="l5">Каждый дополнительный герой: +€20</li>
+</ul>
+<p data-k="lcust" style="color:#ebe6dc;margin-top:18px">Хотите фильм длиннее или у вас особая идея? Просто напишите, обсудим.</p>
+</div>
+<form class="calc" id="calc" onsubmit="return false">
+<h3 data-k="hc">Посчитать стоимость</h3>
+<label for="len" data-k="lb1">Длительность</label>
+<select id="len"><option value="100" data-k="o1">1–1,5 минуты</option><option value="150" selected data-k="o2">до 2 минут</option></select>
+<div class="row2">
+<div><label for="ppl" data-k="lb2">Людей в кадре</label><input id="ppl" type="number" min="1" max="12" value="5" inputmode="numeric"></div>
+<div><label for="pets" data-k="lb3">Питомцев</label><input id="pets" type="number" min="0" max="2" value="1" inputmode="numeric"></div>
+</div>
+<div class="total"><span id="brk">Фильм €150 + 1 герой €20</span><b id="sum">€170</b></div>
+</form>
+</div>
+</div></section>
+<section class="band" id="zakaz"><div class="wrap order">
+<div>
+<h2 data-k="ho">Расскажите, какой фильм вы хотите</h2>
+<p style="color:var(--soft);margin-top:14px" data-k="op">Заполните пару строк, нажмите «Скопировать» и отправьте мне в WhatsApp или Telegram. Я отвечу, задам вопросы и предложу сюжет.</p>
+<p style="margin-top:20px;font-size:20px;font-weight:700;white-space:nowrap"><a href="https://wa.me/37123112821">+371 23112821</a></p>
+<p class="note" data-k="oc2">WhatsApp, Telegram, звонок</p>
+</div>
+<form class="form" id="f" onsubmit="return false">
+<label for="nm" data-k="lb4">Как вас зовут</label><input id="nm" autocomplete="name" value="">
+<div class="row2">
+<div><label for="oc" data-k="lb5">Повод</label><select id="oc"><option data-k="q_1">День рождения</option><option data-k="q_2">Юбилей</option><option data-k="q_3">Свадьба / годовщина</option><option data-k="q_4">Питомец</option><option data-k="q_5">Другое</option></select></div>
+<div><label for="dt" data-k="lb6">К какой дате</label><input id="dt" type="date"></div>
+</div>
+<label for="ab" data-k="lb7">Про героя в двух словах</label><textarea id="ab" rows="3" data-kp="ph" placeholder="Например: папе 60, любит рыбалку и старые вестерны"></textarea>
+<div class="msg" id="msg"></div>
+<div class="acts2"><button class="btn" id="cp" type="button" data-k="bc">Скопировать</button><a class="btn ghost" href="https://wa.me/37123112821" data-k="bw">Открыть WhatsApp</a></div>
+<p class="note" id="st" aria-live="polite"></p>
+</form>
+</div></section>
+<section class="band faq" id="faq"><div class="wrap">
+<h2 data-k="hq">Вопросы</h2>
+<details><summary data-k="a1">Какие фото нужны?</summary><p data-k="b_1">Чёткие, при дневном свете, без фильтров. Лицо прямо и сбоку, плюс фото в полный рост. Чем лучше фото, тем больше герой похож на себя.</p></details>
+<details><summary data-k="a2">На каком языке фильм?</summary><p data-k="b_2">Голос рассказчика на русском, латышском или английском. Титры обычно на английском, так они выглядят как в настоящем кино.</p></details>
+<details><summary data-k="a3">Сколько времени нужно?</summary><p data-k="b_3">Зависит от длины и сложности. Напишите дату праздника, и я скажу честно, успеваем ли.</p></details>
+<details><summary data-k="a4">А если не понравится?</summary><p data-k="b_4">Сценарий вы утверждаете до съёмок. После просмотра одна правка бесплатно.</p></details>
+<details><summary data-k="a5">Это безопасно для моих фото?</summary><p data-k="b_5">Фото используются только для вашего фильма. Готовый ролик я показываю в портфолио только с вашего согласия.</p></details>
+</div></section>
+
+<footer class="band"><div class="wrap">
+<b data-k="flogo">AI Ritchie</b>
+<span data-k="ft">Персональные AI-фильмы · Рига</span>
+<span style="white-space:nowrap">+371 23112821</span>
+</div></footer>
+
+<script>
+{
+const T={en:{"logo": "AI Ritchie", "n1": "How it works", "n2": "Stories", "n3": "Prices", "n4": "Questions", "cta": "Order", "h1": "Starring someone you love", "lead": "A short film from your own story, made with AI. From photos of your loved ones, with their faces, a narrator voice and a plot about them. A gift for a birthday, jubilee or wedding that the whole family watches again and again.", "b1": "Discuss your film", "b2": "Watch the films", "samp": "The title on the screen is an example.", "s0": "AI RITCHIE PRESENTS", "s1": "Anna and the Mystery", "s2": "of the Fortieth Summer", "s3": "Premiere at the birthday table", "hh": "How your film is made", "t1": "You tell me", "p1": "Who the hero is, what the occasion is, what they love, your family jokes. A voice message is fine.", "t2": "You send photos", "p2": "A few good photos of each hero: face from the front, in profile, full height. Pets too.", "t3": "I write the script", "p3": "A story scene by scene, with a twist and an ending. You approve it before filming starts, so there are no surprises.", "t4": "I film and edit", "p4": "I generate the scenes and put them together with music, voice and titles. One round of changes is included.", "hi": "What the film can be about", "i1": "Birthday", "j1": "A trailer for “the film of the year”, where the birthday person saves the world, gets a letter from a magic school or solves the mystery of their age.", "i2": "Old cinema", "j2": "A black-and-white drama in the spirit of classic Hollywood or 1950s Italian film. Close-ups, velvet and wood.", "i3": "Pet in the lead role", "j3": "A detective cat, a dog guarding the castle, a family comedy where the furry ones throw the party. Up to two pets are already in the price.", "inote": "Also weddings, anniversaries, parents' jubilees, a goodbye for a colleague. Any occasion that has a story.", "hp": "Prices", "k1": "Short film", "k1s": "1–1.5 minutes", "k2": "Full film", "k2s": "up to 2 minutes", "l1": "Up to 4 people and 1–2 pets", "l2": "A script you approve in advance", "l3": "Music, narrator voice, titles", "l4": "One round of changes after viewing", "l5": "Each extra person: +€20", "hc": "Work out the price", "lb1": "Length", "o1": "1–1.5 minutes", "o2": "up to 2 minutes", "lb2": "People on screen", "lb3": "Pets", "hf": "Films", "fnote": "Tap a frame to watch. Better with sound.", "f1": "Space for video 1", "f2": "Space for video 2", "f3": "Space for video 3", "ho": "Tell me what film you want", "op": "Fill in a couple of lines, tap “Copy” and send it to me on WhatsApp or Telegram. I will reply, ask a few questions and suggest a story.", "oc2": "WhatsApp, Telegram, call", "lb4": "Your name", "lb5": "Occasion", "q_1": "Birthday", "q_2": "Jubilee", "q_3": "Wedding / anniversary", "q_4": "Pet", "q_5": "Other", "lb6": "By what date", "lb7": "The hero in a few words", "bc": "Copy", "bw": "Open WhatsApp", "hq": "Questions", "a1": "Lead actress. Everything should be straight.", "b_1": "Sharp ones, in daylight, no filters. Face from the front and from the side, plus a full-height photo. The better the photos, the more the hero looks like themselves.", "a2": "A gentleman by day, a conductor in his dreams.", "b_2": "The narrator speaks Russian, Latvian or English. Titles are usually in English, so it looks like real cinema.", "a3": "The villain. Ate the cake alone.", "b_3": "It depends on the length and how complex the story is. Tell me the date of the celebration and I will say honestly if we make it.", "a4": "Pilot. Flies a cardboard box.", "b_4": "You approve the script before filming. After viewing, one round of changes is free.", "a5": "Driver. No breakfast, no questions.", "b_5": "Photos are used only for your film. I show the finished video in my portfolio only with your permission.", "flogo": "AI Ritchie", "ft": "Personal AI films · Riga", "ph": "For example: Dad turns 60, loves fishing and old westerns", "ra": "Arthur and the Mystery of 36", "rad": "A trailer for a 36th birthday: the whole family cast as Hogwarts professors, mum, dad, grandma and even the dog.", "c1": "The opening: a letter and a robe in the wardrobe", "c2": "Beauxbatons arrives", "c3": "The hat, the cake and the final title", "rr": "Miss Ruhl", "rrd": "My AI character. The same person in every shot, in any scene.", "c4": "Barty falls asleep and conducts an orchestra in his dream", "c5": "At the café", "rb": "Bob and Vitosha", "rbd": "My cats in the lead roles: an emergency call, a cardboard plane, a chase through Old Riga and Joseph the villain, who wanted the cake all to himself.", "c6": "2 cats, 1 emergency", "c7": "Hotel clean, part 1", "c8": "Hotel clean, part 2", "lcust": "Want a longer film or have a special idea? Just write to me and we will talk it through.", "n0": "Films", "tag": "Personal AI film studio, Riga", "ht": "Our troupe", "htd": "They are already in films. The next role is yours.", "nb": "Barty", "ny": "Joseph", "nbo": "Bob", "nv": "Vitosha"},lv:{"logo": "AI Ritchie", "n1": "Kā tas notiek", "n2": "Sižeti", "n3": "Cenas", "n4": "Jautājumi", "cta": "Pasūtīt", "h1": "Jūsu cilvēks galvenajā lomā", "lead": "Īsa filma pēc jūsu stāsta, veidota ar AI. No jūsu tuvo fotogrāfijām, ar viņu sejām, stāstnieka balsi un sižetu par viņiem. Dāvana dzimšanas dienā, jubilejā vai kāzās, ko visa ģimene skatās atkal un atkal.", "b1": "Apspriest filmu", "b2": "Skatīties filmas", "samp": "Titrs uz ekrāna ir piemērs.", "s0": "AI RITCHIE PIEDĀVĀ", "s1": "Anna un četrdesmitās", "s2": "vasaras noslēpums", "s3": "Pirmizrāde pie svētku galda", "hh": "Kā top jūsu filma", "t1": "Jūs pastāstāt", "p1": "Kas ir varonis, kāds ir iemesls, ko viņš mīl, kādi ir jūsu ģimenes joki. Var arī balss ziņā.", "t2": "Atsūtāt fotogrāfijas", "p2": "Dažas labas katra varoņa fotogrāfijas: seja no priekšpuses, profilā, pilnā augumā. Arī mājdzīvniekus.", "t3": "Es uzrakstu scenāriju", "p3": "Sižets pa ainām, ar pavērsienu un finālu. Jūs to apstiprināt pirms filmēšanas, lai nebūtu pārsteigumu.", "t4": "Filmēju un montēju", "p4": "Ģenerēju ainas un salieku tās kopā ar mūziku, balsi un titriem. Viens labojums jau ir iekļauts cenā.", "hi": "Par ko var būt filma", "i1": "Dzimšanas diena", "j1": "Treileris “gada filmai”, kurā gaviļnieks izglābj pasauli, saņem vēstuli no burvju skolas vai atklāj sava vecuma noslēpumu.", "i2": "Vecais kino", "j2": "Melnbalta drāma klasiskās Holivudas vai piecdesmito gadu itāļu kino garā. Tuvplāni, samts un koks.", "i3": "Mājdzīvnieks galvenajā lomā", "j3": "Kaķis detektīvs, suns pils sargs, ģimenes komēdija, kurā astainie sarīko svētkus. Līdz diviem mājdzīvniekiem jau ir iekļauti cenā.", "inote": "Arī kāzas, gadadienas, vecāku jubilejas, atvadas no kolēģa. Jebkurš iemesls, kurā ir stāsts.", "hp": "Cenas", "k1": "Īsā filma", "k1s": "1–1,5 minūtes", "k2": "Pilnā filma", "k2s": "līdz 2 minūtēm", "l1": "Līdz 4 varoņiem un 1–2 mājdzīvniekiem", "l2": "Scenārijs, ko apstiprināt iepriekš", "l3": "Mūzika, stāstnieka balss, titri", "l4": "Viens labojums pēc noskatīšanās", "l5": "Katrs papildu varonis: +€20", "hc": "Aprēķināt cenu", "lb1": "Garums", "o1": "1–1,5 minūtes", "o2": "līdz 2 minūtēm", "lb2": "Cilvēki kadrā", "lb3": "Mājdzīvnieki", "hf": "Filmas", "fnote": "Nospiediet uz kadra, lai skatītos. Labāk ar skaņu.", "f1": "Vieta 1. video", "f2": "Vieta 2. video", "f3": "Vieta 3. video", "ho": "Pastāstiet, kādu filmu vēlaties", "op": "Aizpildiet pāris rindiņas, nospiediet “Kopēt” un atsūtiet man WhatsApp vai Telegram. Es atbildēšu, uzdošu dažus jautājumus un piedāvāšu sižetu.", "oc2": "WhatsApp, Telegram, zvans", "lb4": "Jūsu vārds", "lb5": "Iemesls", "q_1": "Dzimšanas diena", "q_2": "Jubileja", "q_3": "Kāzas / gadadiena", "q_4": "Mājdzīvnieks", "q_5": "Cits", "lb6": "Līdz kuram datumam", "lb7": "Par varoni pāris vārdos", "bc": "Kopēt", "bw": "Atvērt WhatsApp", "hq": "Jautājumi", "a1": "Galvenā varone. Visam jābūt taisni.", "b_1": "Asas, dienas gaismā, bez filtriem. Seja no priekšpuses un no sāniem, plus foto pilnā augumā. Jo labākas fotogrāfijas, jo vairāk varonis līdzinās sev.", "a2": "Džentlmenis nomodā, diriģents sapnī.", "b_2": "Stāstnieka balss krievu, latviešu vai angļu valodā. Titri parasti ir angliski, tā tie izskatās kā īstā kino.", "a3": "Ļaundaris. Torti apēda viens pats.", "b_3": "Atkarīgs no garuma un sižeta sarežģītības. Uzrakstiet svētku datumu, un es godīgi pateikšu, vai paspēsim.", "a4": "Pilots. Lido ar kartona kasti.", "b_4": "Scenāriju jūs apstiprināt pirms filmēšanas. Pēc noskatīšanās viens labojums ir bez maksas.", "a5": "Šoferis. Bez brokastīm un bez jautājumiem.", "b_5": "Fotogrāfijas tiek izmantotas tikai jūsu filmai. Gatavo video savā portfolio rādu tikai ar jūsu piekrišanu.", "flogo": "AI Ritchie", "ft": "Personalizētas AI filmas · Rīga", "ph": "Piemēram: tētim 60, mīl makšķerēt un vecos vesternus", "ra": "Arthur and the Mystery of 36", "rad": "Treileris 36. dzimšanas dienai: visa ģimene Cūkkārpas profesoru lomās, mamma, tētis, vecmāmiņa un pat suns.", "c1": "Sākums: vēstule un mantija skapī", "c2": "Ierodas Bobatona", "c3": "Cepure, torte un fināla titrs", "rr": "Miss Ruhl", "rrd": "Mans AI personāžs. Viens un tas pats cilvēks katrā kadrā, jebkurā ainā.", "c4": "Bārtijs aizmieg un sapnī diriģē orķestri", "c5": "Kafejnīcā", "rb": "Bobs un Vitoša", "rbd": "Mani kaķi galvenajās lomās: steidzams izsaukums, lidmašīna no kartona kastes, pakaļdzīšanās pa Vecrīgu un ļaundaris Josifs, kurš gribēja torti apēst viens pats.", "c6": "2 kaķi, 1 steidzams izsaukums", "c7": "Tīrīšana viesnīcā, 1. daļa", "c8": "Tīrīšana viesnīcā, 2. daļa", "lcust": "Vēlaties garāku filmu vai jums ir īpaša ideja? Vienkārši uzrakstiet, apspriedīsim.", "n0": "Filmas", "tag": "Personalizētu AI filmu studija, Rīga", "ht": "Mūsu trupa", "htd": "Viņi jau filmējas. Nākamā loma ir jūsu.", "nb": "Bārtijs", "ny": "Josifs", "nbo": "Bobs", "nv": "Vitoša"}};
+const M={
+ru:{loc:'ru-RU',film:'Фильм',pp:n=>n===1?'герой':n<5?'героя':'героев',hi:'Здравствуйте! Хочу заказать фильм.',occ:'Повод',date:'Дата',ab:'О герое',ok:'Скопировано. Теперь вставьте в WhatsApp или Telegram.',err:'Не получилось скопировать, выделите текст выше вручную.',title:'AI Ritchie'},
+en:{loc:'en-GB',film:'Film',pp:n=>n===1?'person':'people',hi:'Hi! I would like to order a film.',occ:'Occasion',date:'Date',ab:'About the hero',ok:'Copied. Now paste it into WhatsApp or Telegram.',err:'Could not copy, please select the text above by hand.',title:'AI Ritchie'},
+lv:{loc:'lv-LV',film:'Filma',pp:n=>n===1?'varonis':'varoņi',hi:'Labdien! Vēlos pasūtīt filmu.',occ:'Iemesls',date:'Datums',ab:'Par varoni',ok:'Nokopēts. Tagad ielīmējiet WhatsApp vai Telegram.',err:'Neizdevās nokopēt, iezīmējiet tekstu augstāk ar roku.',title:'AI Ritchie'}};
+const $=id=>document.getElementById(id);
+const keyed=[...document.querySelectorAll('[data-k]')];
+const ph=document.querySelector('[data-kp]');
+const RU={};keyed.forEach(e=>RU[e.dataset.k]=e.textContent);RU.ph=ph.placeholder;
+let L='ru';
+const calc=()=>{
+  const m=M[L],base=+$('len').value;
+  const p=Math.max(1,Math.min(12,parseInt($('ppl').value)||1));
+  const extra=Math.max(0,p-4);
+  $('sum').textContent='€'+(base+extra*20);
+  $('brk').textContent=m.film+' €'+base+(extra?' + '+extra+' '+m.pp(extra)+' €'+extra*20:'');
+};
+const msg=()=>{
+  const m=M[L],v=$('dt').value;
+  const d=v?new Date(v+'T12:00').toLocaleDateString(m.loc,{day:'numeric',month:'long'}):'';
+  const ab=$('ab').value.trim(),nm=$('nm').value.trim();
+  const t=m.hi+'\n'+m.occ+': '+$('oc').value+(d?'\n'+m.date+': '+d:'')+(ab?'\n'+m.ab+': '+ab:'')+(nm?'\n'+nm:'');
+  $('msg').textContent=t;return t;
+};
+const setLang=l=>{
+  L=M[l]?l:'ru';const d=L==='ru'?RU:T[L];
+  const oi=$('oc').selectedIndex;
+  keyed.forEach(e=>{const v=d[e.dataset.k];if(v!=null)e.textContent=v});
+  ph.placeholder=d.ph;$('oc').selectedIndex=oi;
+  document.documentElement.lang=L;document.title=M[L].title;
+  document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===L));
+  $('st').textContent='';calc();msg();
+  try{localStorage.setItem('kino-lang',L)}catch(e){}
+};
+document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>{setLang(b.dataset.l);if(location.hash.slice(1)!==b.dataset.l&&['ru','en','lv'].includes(location.hash.slice(1)))history.replaceState(null,'','#'+b.dataset.l)}));
+['len','ppl','pets'].forEach(i=>$(i).addEventListener('input',calc));
+['nm','oc','dt','ab'].forEach(i=>$(i).addEventListener('input',msg));
+$('oc').addEventListener('change',msg);
+$('cp').addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText(msg());$('st').textContent=M[L].ok}
+  catch(e){$('st').textContent=M[L].err}
+});
+let start=location.hash.slice(1);
+if(!M[start]){try{start=localStorage.getItem('kino-lang')||''}catch(e){start=''}}
+setLang(start);
+document.querySelectorAll('.strip video').forEach(v=>{const p=v.play();if(p&&p.catch)p.catch(()=>{})});
+}
+</script>
+</body>
+</html>
