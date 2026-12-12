@@ -51,10 +51,12 @@ nav a:hover{opacity:1}
 .actor img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:4px;background:var(--blue)}
 .actor h3{margin-top:14px}
 .actor p{color:var(--soft);font-size:15px;margin-top:4px}
-.styles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:40px}
-.styles img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:4px}
+.styles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:40px;align-items:start}
+.styles figure:nth-child(3){grid-column:span 2}
+.styles img{display:block;width:100%;height:auto;border-radius:4px}
 .styles p{color:var(--soft);font-size:15px;margin-top:10px}
-@media(max-width:600px){.styles{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.styles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.styles{grid-template-columns:minmax(0,1fr)}.styles figure:nth-child(3){grid-column:auto}}
 .films{background:var(--paper)}
 .films .rs,.rs,figcaption,.note{color:var(--soft)}
 .rt{margin-top:48px;font-size:26px}
