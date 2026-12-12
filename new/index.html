@@ -39,9 +39,9 @@ nav a:hover{opacity:1}
 .btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.lang button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .btn.ghost{background:transparent;color:inherit;border:1.5px solid currentColor}
 .hero{background:radial-gradient(ellipse 70% 65% at 50% 55%,#1f5585 0%,var(--blue) 45%,var(--blue2) 75%,var(--deep) 100%);color:#fff;padding:clamp(36px,5vw,64px) max(5vw,16px) 0;overflow:hidden}
-.hero h1{font:800 clamp(56px,11vw,176px)/.86 "Inter Tight",sans-serif;letter-spacing:-.055em;text-align:center;max-width:12ch;margin:0 auto}
-.hero .cast{display:block;width:min(100%,780px);margin:clamp(-60px,-4vw,-20px) auto 0;-webkit-mask-image:radial-gradient(ellipse 62% 78% at 50% 52%,#000 62%,transparent 100%);mask-image:radial-gradient(ellipse 62% 78% at 50% 52%,#000 62%,transparent 100%)}
-.hbar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 40px;align-items:end;max-width:1240px;margin:-120px auto 0;position:relative;padding-bottom:clamp(28px,4vw,48px)}
+.hero h1{position:relative;z-index:1;font:800 clamp(56px,11vw,176px)/.86 "Inter Tight",sans-serif;letter-spacing:-.055em;text-align:center;max-width:12ch;margin:0 auto}
+.hero .cast{display:block;width:min(100%,900px);margin:clamp(-40px,-3vw,-10px) auto 0;-webkit-mask-image:radial-gradient(ellipse 52% 62% at 50% 58%,#000 60%,transparent 100%);mask-image:radial-gradient(ellipse 52% 62% at 50% 58%,#000 60%,transparent 100%)}
+.hbar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 40px;align-items:end;max-width:1240px;margin:-90px auto 0;position:relative;padding-bottom:clamp(28px,4vw,48px)}
 .hbar p{color:#d6e2ee;font-size:17px;max-width:36em}
 .hbar .aside{color:#fff;margin-bottom:10px}
 .acts{display:flex;flex-wrap:wrap;gap:12px}
@@ -119,7 +119,7 @@ footer b{font:800 24px "Inter Tight",sans-serif;letter-spacing:-.04em;color:#fff
 
 <header class="hero" id="top">
 <h1 data-k="h1">Ваш человек в главной роли</h1>
-<img class="cast" src="img/cast.jpg" alt="Труппа студии AI Ritchie: Miss Ruhl, Барти и коты Йося, Боб и Витоша на синем фоне" width="1200" height="1600">
+<img class="cast" src="img/cast.jpg" alt="Труппа студии AI Ritchie: Miss Ruhl, Барти и коты Йося, Боб и Витоша на синем фоне" width="1200" height="1270">
 <div class="hbar">
 <div><p class="aside" data-k="tag">Студия персонального AI-кино, Рига</p>
 <p data-k="lead">Короткое кино по вашему сценарию, снятое с помощью AI. По фотографиям близких, с их лицами, голосом рассказчика и сюжетом про них. Подарок на день рождения, юбилей или свадьбу, который смотрят всей семьёй и пересматривают.</p></div>
